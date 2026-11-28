@@ -242,7 +242,7 @@ body{
   <header class="hero" id="hero">
     <span class="eyebrow">Talking since Mon 23 Nov 2026, 12:03 pm</span>
     <div class="route">
-      <svg viewBox="0 0 320 62" role="img" aria-label="A plane flying between Fiji and Auckland">
+      <svg viewBox="0 0 320 62" role="img" id="routeSvg" aria-label="A plane flying between Fiji and Auckland">
         <path id="route" class="path" d="M18 48 C 100 -8, 220 -8, 302 48"/>
         <path id="routeBack" d="M302 48 C 220 -8, 100 -8, 18 48" fill="none" stroke="none"/>
         <circle class="ring a" cx="18" cy="48" r="5"/><circle class="ring b" cx="302" cy="48" r="5"/>
@@ -255,10 +255,10 @@ body{
       </svg>
     </div>
     <div class="places">
-      <span>Fiji<b id="tFiji">&nbsp;</b></span>
+      <span><span id="herPlace">Fiji</span><b id="tHer">&nbsp;</b></span>
       <span>Auckland<b id="tAkl">&nbsp;</b></span>
     </div>
-    <p class="apart">About 2,100 km apart, a few messages at a time.</p>
+    <p class="apart" id="apart">About 2,100 km apart, a few messages at a time.</p>
   </header>
 
   <section class="timer" aria-label="How long we've been talking">
@@ -374,6 +374,17 @@ fetch('data.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).
 
   var start = new Date(data.start);
 
+  /* Where she is right now: home, unless today falls inside a trip */
+  function todayStr(){ var n = new Date(); return n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate()); }
+  var home = data.home, her = home;
+  var away = (data.trips || []).find(function(t){ var d = todayStr(); return d >= t.from && d < t.until; });
+  if (away) her = away;
+  $('herPlace').textContent = her.place;
+  $('routeSvg').setAttribute('aria-label', 'A plane flying between ' + her.place + ' and Auckland');
+  $('apart').textContent = away
+    ? 'About ' + her.km + ' km apart while you\u2019re in ' + away.place + '. Back to ' + home.place + ' on ' + fmt(away.until) + '.'
+    : 'About ' + her.km + ' km apart, a few messages at a time.';
+
   /* Local time in each place */
   function placeTime(zone){
     try { return new Intl.DateTimeFormat('en-NZ', { hour:'numeric', minute:'2-digit', hour12:true, timeZone:zone }).format(new Date()); }
@@ -395,7 +406,7 @@ fetch('data.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).
     set($('mins'), pad(Math.floor(rem % 36e5 / 6e4)), 'm');
     set($('secs'), pad(Math.floor(rem % 6e4 / 1e3)), 's');
     $('dayPill').textContent = 'Day ' + (d + 1);
-    $('tFiji').textContent = placeTime('Pacific/Fiji');
+    $('tHer').textContent = placeTime(her.zone);
     $('tAkl').textContent = placeTime('Pacific/Auckland');
     if (!reduce){ pulse.classList.remove('on'); void pulse.offsetWidth; pulse.classList.add('on'); }
     return d;

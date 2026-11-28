@@ -1,5 +1,19 @@
 {
   "start": "2026-11-23T12:03:00+13:00",
+  "home": {
+    "place": "Fiji",
+    "zone": "Pacific/Fiji",
+    "km": "2,100"
+  },
+  "trips": [
+    {
+      "place": "Melbourne",
+      "zone": "Australia/Melbourne",
+      "km": "2,600",
+      "from": "2026-11-27",
+      "until": "2026-12-12"
+    }
+  ],
   "milestones": [
     {
       "when": "1 month",
@@ -30,6 +44,13 @@
       "text": "A set of questions I'm saving up for this day.",
       "sealed": "Questions sealed until",
       "color": "#B9A2FF"
+    },
+    {
+      "when": "1 year",
+      "date": "2027-11-23",
+      "title": "Telling Mum",
+      "text": "I tell my mum about you.",
+      "color": "#F7A072"
     },
     {
       "when": "1 year",
