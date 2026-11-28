@@ -48,6 +48,13 @@
     {
       "when": "1 year",
       "date": "2027-11-23",
+      "title": "Telling Mum",
+      "text": "I tell my mum about you.",
+      "color": "#F7A072"
+    },
+    {
+      "when": "1 year",
+      "date": "2027-11-23",
       "title": "Maybe, we meet",
       "text": "Fiji or Auckland. The same room, finally, and “welcome home, beautiful” said out loud.",
       "color": "#5FD6C4"
