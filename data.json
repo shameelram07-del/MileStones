@@ -1,5 +1,19 @@
 {
   "start": "2026-11-23T12:03:00+13:00",
+  "home": {
+    "place": "Fiji",
+    "zone": "Pacific/Fiji",
+    "km": "2,100"
+  },
+  "trips": [
+    {
+      "place": "Melbourne",
+      "zone": "Australia/Melbourne",
+      "km": "2,600",
+      "from": "2026-11-27",
+      "until": "2026-12-12"
+    }
+  ],
   "milestones": [
     {
       "when": "1 month",
