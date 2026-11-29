@@ -1,0 +1,22 @@
+{
+  "name": "Pooh & Sandy",
+  "short_name": "Pooh & Sandy",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E0A1F",
+  "theme_color": "#0E0A1F",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png?v=2",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-1024.png?v=2",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
