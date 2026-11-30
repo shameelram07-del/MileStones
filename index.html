@@ -119,6 +119,17 @@ body{
 .burst path{fill:var(--c, var(--rose))}
 @keyframes float{0%{transform:translate(-50%,-50%) scale(.3); opacity:0}15%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--s)) rotate(var(--r)); opacity:0}}
 
+/* Moment: I love you */
+.love{position:relative; margin-top:40px}
+.love .bubble.her{cursor:auto}
+.bubble.reveal.l2{transition-delay:600ms}
+.bigheart{align-self:center; width:72px; height:66px; margin-top:8px; overflow:visible; filter:drop-shadow(0 0 18px rgba(255,143,184,.7))}
+.bigheart path{transform-origin:50% 55%; transform-box:fill-box; animation:beat 2.4s 1s ease-in-out infinite}
+.bigheart.reveal{transition:opacity 500ms ease 1100ms, transform 700ms var(--spring) 1100ms}
+.bigheart.pre{transform:scale(.2); filter:none}
+@keyframes beat{0%,60%,100%{transform:scale(1)}10%{transform:scale(1.16)}20%{transform:scale(.96)}30%{transform:scale(1.1)}}
+.cap.center{align-self:center; text-align:center}
+
 /* Section heads */
 .head{margin:30px 0 0; font-family:var(--f-display); font-weight:400; font-size:clamp(40px, 12vw, 52px); line-height:1; text-wrap:balance}
 .head em{color:var(--honey)}
@@ -288,6 +299,17 @@ body{
     <p class="cap right reveal">No rush, just a long view.</p>
   </section>
 
+  <section class="chat love" id="love">
+    <span class="eyebrow reveal">Sunday 30 Nov · Day 8</span>
+    <div class="bubble her card reveal">“I love <em>you.</em>”</div>
+    <div class="bubble me reveal l2">“I love <em>you.</em>”</div>
+    <svg class="bigheart reveal" id="bigheart" viewBox="0 0 24 22" aria-hidden="true">
+      <defs><linearGradient id="lh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE0A0"/><stop offset=".5" stop-color="#FF8FB8"/><stop offset="1" stop-color="#FF8F70"/></linearGradient></defs>
+      <path fill="url(#lh)" d="M12 20.5 C 5 15.5, 1.5 11.5, 1.5 7.2 A 5 5 0 0 1 12 4.8 A 5 5 0 0 1 22.5 7.2 C 22.5 11.5, 19 15.5, 12 20.5 Z"/>
+    </svg>
+    <p class="cap center reveal">Both of us, the same night.</p>
+  </section>
+
   <h2 class="head reveal">Little things about <em>you</em></h2>
 
   <ul class="things">
@@ -445,7 +467,8 @@ fetch('data.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).
 
   /* Tap the bubble for hearts */
   var quote = $('quote'), colors = ['#FFC857', '#FF8FB8', '#FF8F70', '#B9A2FF'];
-  function burst(x, y){
+  function burst(x, y, host){
+    host = host || quote;
     if (reduce) return;
     for (var k = 0; k < 10; k++){
       var a = -Math.PI/2 + (Math.random() - .5) * 2.2, dist = 70 + Math.random() * 80;
@@ -458,7 +481,7 @@ fetch('data.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).
       svg.style.setProperty('--r', ((Math.random() - .5) * 60).toFixed(0) + 'deg');
       svg.style.setProperty('--c', colors[k % colors.length]);
       svg.innerHTML = '<path d="' + HEART + '"/>';
-      quote.appendChild(svg);
+      host.appendChild(svg);
       (function(n){ setTimeout(function(){ n.remove(); }, 1400); })(svg);
     }
   }
@@ -526,6 +549,9 @@ fetch('data.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).
     el.classList.remove('pre'); el.classList.add('in');
     if (el === quote && quote.classList.contains('wait')){
       setTimeout(function(){ quote.classList.remove('wait'); quote.classList.add('play'); }, 1300);
+    }
+    if (el.id === 'bigheart'){
+      setTimeout(function(){ var lr = $('love').getBoundingClientRect(), hr = el.getBoundingClientRect(); burst(hr.left - lr.left + hr.width/2, hr.top - lr.top + hr.height/2, $('love')); }, animate ? 1500 : 0);
     }
     if (el.id === 'next') $('ringArc').style.strokeDashoffset = (326.7 * (1 - ringPct)).toFixed(1);
   }
