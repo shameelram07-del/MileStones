@@ -30,14 +30,18 @@
       "date": "2027-02-23",
       "title": "Random pics",
       "text": "Photos through the day, without overthinking.",
-      "color": "#FF8F70"
+      "color": "#FF8F70",
+      "done": true,
+      "doneNote": "Way earlier than planned."
     },
     {
       "when": "6 months",
       "date": "2027-05-23",
       "title": "No makeup",
       "text": "Seeing you just as you are.",
-      "color": "#FF8FB8"
+      "color": "#FF8FB8",
+      "done": true,
+      "doneNote": "Way earlier than planned."
     },
     {
       "when": "6 months",
@@ -67,7 +71,9 @@
       "title": "The name story",
       "text": "The funny story about my name, finally.",
       "sealed": "Story sealed until",
-      "color": "#8FB8FF"
+      "color": "#8FB8FF",
+      "done": true,
+      "doneNote": "Way earlier than planned."
     }
   ],
   "moments": [

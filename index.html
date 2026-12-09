@@ -304,7 +304,7 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
   /* milestones */
   const sparks=[0,45,90,135,180,225,270,315].map(a=>`<i class="spark" style="--a:${a}deg"></i>`).join('');
   const tick=`<svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7 5.5 10 10.5 3.5"/></svg>`;
-  $('ms').innerHTML=data.milestones.map((m,i)=>{const done=m.done;const w=done?(m.doneNote||'Done.'):m.sealed?'Sealed until then':'';return `<li class="${done?'done':''}" style="transition-delay:${i*.08}s"><span class="tick">${done?tick+sparks:''}</span><div><div class="t">${esc(m.title)}</div>${w?`<div class="w">${esc(w)}</div>`:''}</div><span class="d">${done?'✓ '+esc(fmtDate(m.done)):esc(fmtDate(m.date))}</span></li>`}).join('');
+  $('ms').innerHTML=data.milestones.map((m,i)=>{const done=m.done;const w=done?(m.doneNote||'Done.'):m.sealed?'Sealed until then':'';return `<li class="${done?'done':''}" style="transition-delay:${i*.08}s"><span class="tick">${done?tick+sparks:''}</span><div><div class="t">${esc(m.title)}</div>${w?`<div class="w">${esc(w)}</div>`:''}</div><span class="d">${done?'✓ '+(typeof m.done==='string'?esc(fmtDate(m.done)):'Done'):esc(fmtDate(m.date))}</span></li>`}).join('');
 
   /* memory lane */
   $('lane').innerHTML=(data.lane||[]).map(l=>`<li class="${l.big?'big':''}${l.date&&l.date>today?' soon':''}"><span class="when">${esc(l.when)}</span><p>${esc(l.text)}</p></li>`).join('');
