@@ -21,7 +21,9 @@
       "title": "Your number",
       "text": "You give me your number.",
       "note": "Two days before Christmas.",
-      "color": "#FFC857"
+      "color": "#FFC857",
+      "done": "2026-12-08",
+      "doneNote": "Two weeks early."
     },
     {
       "when": "3 months",
@@ -48,7 +50,7 @@
     {
       "when": "1 year",
       "date": "2027-11-23",
-      "title": "Telling Mum",
+      "title": "I tell my mum about you",
       "text": "I tell my mum about you.",
       "color": "#F7A072"
     },
@@ -66,6 +68,67 @@
       "text": "The funny story about my name, finally.",
       "sealed": "Story sealed until",
       "color": "#8FB8FF"
+    }
+  ],
+  "moments": [
+    {
+      "when": "Mon 23 Nov · 12:03 pm",
+      "text": "You can just say hi."
+    },
+    {
+      "when": "Not long after",
+      "text": "I want to be around for a lifetime."
+    },
+    {
+      "when": "Mon 30 Nov · Day 8",
+      "text": "I love you. Both of us, the same night."
+    },
+    {
+      "when": "Every day",
+      "text": "Welcome home, beautiful."
+    }
+  ],
+  "lane": [
+    {
+      "when": "2022",
+      "text": "I saw a photo of you on Instagram. I never forgot it."
+    },
+    {
+      "when": "Mon 23 Nov · 12:03 pm",
+      "date": "2026-11-23",
+      "text": "You told me I could just say hi.",
+      "big": true
+    },
+    {
+      "when": "Wed 25 Nov · Day 3",
+      "date": "2026-11-25",
+      "text": "We set our milestones."
+    },
+    {
+      "when": "Fri 27 Nov",
+      "date": "2026-11-27",
+      "text": "You packed your bags and flew to Melbourne."
+    },
+    {
+      "when": "Mon 30 Nov · Day 8",
+      "date": "2026-11-30",
+      "text": "I love you. Both of us, the same night.",
+      "big": true
+    },
+    {
+      "when": "These days",
+      "text": "Two screens, one call. It's our thing now."
+    },
+    {
+      "when": "Tue 8 Dec",
+      "date": "2026-12-08",
+      "text": "You gave me your number. Two weeks early.",
+      "big": true
+    },
+    {
+      "when": "Sat 12 Dec",
+      "date": "2026-12-12",
+      "text": "You fly home to Fiji. Welcome home, beautiful."
     }
   ]
 }
