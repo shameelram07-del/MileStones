@@ -134,7 +134,8 @@
     {
       "when": "Sat 12 Dec",
       "date": "2026-12-12",
-      "text": "You fly home to Fiji. Welcome home, beautiful."
+      "text": "You flew home to Fiji. Welcome home, beautiful.",
+      "big": true
     }
   ]
 }
